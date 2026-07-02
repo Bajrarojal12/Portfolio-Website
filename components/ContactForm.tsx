@@ -2,15 +2,35 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, Loader2, Send, XCircle } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
 
 const formSubmitEndpoint = "https://formsubmit.co/ajax/growwithrojal@gmail.com";
+const serviceOptions = [
+  { value: "15-min-call", label: "15-Minute Discovery Call" },
+  { value: "ai-marketing-strategy", label: "AI Marketing Strategy" },
+  { value: "seo-optimization", label: "SEO Optimization" },
+  { value: "content-strategy", label: "Content Strategy" },
+  { value: "web-design", label: "Web Design" }
+];
 
 export default function ContactForm() {
+  const searchParams = useSearchParams();
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+
+  useEffect(() => {
+    const serviceParam = searchParams.get("service");
+    if (!serviceParam) return;
+
+    const matched = serviceOptions.find((option) => option.value === serviceParam);
+    if (matched) {
+      setSelectedService(matched.value);
+    }
+  }, [searchParams]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -92,6 +112,25 @@ export default function ContactForm() {
           />
         </label>
       </div>
+      <label className="mt-5 block text-sm font-medium text-white">
+        Service
+        <select
+          required
+          className="mt-2 min-h-11 w-full rounded-md border border-rojal-border bg-rojal-background px-4 py-3 text-white outline-none transition focus:border-rojal-gold"
+          name="service"
+          value={selectedService}
+          onChange={(event) => setSelectedService(event.target.value)}
+        >
+          <option value="" disabled>
+            Select a service
+          </option>
+          {serviceOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="mt-5 block text-sm font-medium text-white">
         Subject
         <input

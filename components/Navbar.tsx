@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import BookConsultationButton from "./BookConsultationButton";
@@ -72,37 +72,31 @@ export default function Navbar() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-rojal-border text-white md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-rojal-border text-white transition active:scale-95 md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-rojal-border bg-rojal-card md:hidden"
-          >
-            <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-md border border-transparent px-3 py-3 text-sm font-medium text-white transition hover:border-rojal-gold/30 hover:bg-rojal-background hover:text-rojal-gold hover:shadow-gold"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <BookConsultationButton className="mt-2 w-full" />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        className={`overflow-hidden border-t border-rojal-border bg-rojal-card transition-[max-height,opacity] duration-300 ease-out md:hidden ${
+          open ? "max-h-[620px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md border border-transparent px-3 py-3 text-sm font-medium text-white transition hover:border-rojal-gold/30 hover:bg-rojal-background hover:text-rojal-gold hover:shadow-gold active:scale-[0.99]"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <BookConsultationButton className="mt-2 min-h-11 w-full" />
+        </div>
+      </div>
     </header>
   );
 }

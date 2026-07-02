@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Instagram, Linkedin, Mail, MapPin } from "lucide-react";
+import { Suspense } from "react";
 import BookConsultationButton from "@/components/BookConsultationButton";
 import ContactForm from "@/components/ContactForm";
 
@@ -48,7 +49,21 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <ContactForm />
+          <Suspense
+            fallback={
+              <div className="rounded-lg border border-rojal-border bg-rojal-card p-6">
+                <div className="h-5 w-32 animate-pulse rounded bg-white/10" />
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                  <div className="h-12 animate-pulse rounded bg-white/10" />
+                  <div className="h-12 animate-pulse rounded bg-white/10" />
+                </div>
+                <div className="mt-5 h-12 animate-pulse rounded bg-white/10" />
+                <div className="mt-5 h-40 animate-pulse rounded bg-white/10" />
+              </div>
+            }
+          >
+            <ContactForm />
+          </Suspense>
         </div>
       </motion.div>
     </section>

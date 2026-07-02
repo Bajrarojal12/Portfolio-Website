@@ -49,7 +49,7 @@ export default function HeroSection() {
   }, [typed, isDeleting, phraseIndex]);
 
   return (
-    <section className="relative flex min-h-[calc(100vh-72px)] items-center overflow-hidden bg-rojal-background px-5 pb-14 pt-12 md:pb-16 md:pt-16 lg:px-8">
+    <section className="relative flex min-h-[76vh] items-center overflow-hidden bg-rojal-background px-5 pb-12 pt-10 md:min-h-[82vh] md:pb-14 md:pt-14 lg:px-8">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(245,166,35,0.11),transparent_36%)]" />
       <motion.div
         initial={{ opacity: 0, y: 28 }}
@@ -63,7 +63,7 @@ export default function HeroSection() {
         <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
           Hi, I&apos;m Rojal Bajracharya
         </h1>
-        <div className="mx-auto mt-6 min-h-20 max-w-4xl text-xl font-medium leading-8 text-white sm:text-2xl">
+        <div className="mx-auto mt-5 min-h-16 max-w-4xl text-[clamp(1.05rem,2vw,1.5rem)] font-medium leading-8 text-white">
           <span>I Help Businesses Grow </span>
           <motion.span
             key={`${phraseIndex}-${typed}`}

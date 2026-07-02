@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import BlogCard from "@/components/BlogCard";
 import BookConsultationButton from "@/components/BookConsultationButton";
 import HeroSection from "@/components/HeroSection";
+import PremiumServiceCard from "@/components/PremiumServiceCard";
 
 const services = [
   {
@@ -15,6 +16,7 @@ const services = [
     title: "AI Marketing Strategy",
     description: "Practical AI workflows, campaign planning, and automation ideas tailored to your business.",
     image: "/images/services/ai-marketing.png",
+    quoteHref: "/contact?service=ai-marketing-strategy",
     icon: Bot,
     bullets: ["AI workflow planning", "Campaign roadmap", "Growth experiments"]
   },
@@ -23,6 +25,7 @@ const services = [
     title: "SEO Optimization",
     description: "Technical, on-page, and content SEO improvements built for long-term organic visibility.",
     image: "/images/services/seo.jpg",
+    quoteHref: "/contact?service=seo-optimization",
     icon: Search,
     bullets: ["Keyword research", "On-page fixes", "Content opportunities"]
   },
@@ -31,6 +34,7 @@ const services = [
     title: "Content Strategy",
     description: "Clear content systems that turn audience intent into useful, searchable, brand-building assets.",
     image: "/images/services/content-strategy.jpg",
+    quoteHref: "/contact?service=content-strategy",
     icon: Megaphone,
     bullets: ["Content pillars", "Editorial calendar", "Distribution plan"]
   },
@@ -39,6 +43,7 @@ const services = [
     title: "Web Design",
     description: "Modern, responsive websites with clean design, persuasive structure, and fast performance.",
     image: "/images/services/web-design.png",
+    quoteHref: "/contact?service=web-design",
     icon: Code2,
     bullets: ["Responsive UI", "Conversion layout", "Premium visuals"]
   }
@@ -135,65 +140,9 @@ function Reveal({ children, className = "", id }: { children: React.ReactNode; c
   );
 }
 
-function VisualServiceCard({ service }: { service: (typeof services)[number] }) {
-  const Icon = service.icon;
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      whileHover="hover"
-      className="group relative min-h-[430px] overflow-hidden rounded-2xl border border-rojal-border bg-rojal-card shadow-black/30 transition-colors hover:border-rojal-gold hover:shadow-gold"
-    >
-      <Image
-        src={service.image}
-        alt={`${service.title} background`}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="object-cover transition duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition duration-500 group-hover:from-black/95 group-hover:via-black/70 group-hover:to-black/10" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(245,166,35,0),transparent_40%)] transition duration-500 group-hover:bg-[radial-gradient(circle_at_50%_100%,rgba(245,166,35,0.24),transparent_48%)]" />
-
-      <div className="relative z-10 flex h-full min-h-[430px] flex-col justify-end p-6">
-        <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-md border border-rojal-gold/50 bg-black/45 text-rojal-gold backdrop-blur transition group-hover:bg-rojal-gold group-hover:text-black">
-          <Icon className="h-5 w-5" />
-        </div>
-        <h3 className="font-heading text-xl font-semibold text-white drop-shadow">{service.title}</h3>
-
-        <motion.div
-          variants={{
-            hover: { y: -10, opacity: 1, height: "auto" }
-          }}
-          initial={{ y: 22, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="mt-4 opacity-100 md:opacity-0 md:group-hover:opacity-100"
-        >
-          <p className="text-sm leading-6 text-white/82">{service.description}</p>
-          <ul className="space-y-2 text-sm text-white/85">
-            {service.bullets.map((bullet) => (
-              <li key={bullet} className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-rojal-gold" />
-                {bullet}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={service.href}
-            className="mt-5 inline-flex items-center gap-2 rounded-md border border-white/20 bg-black/35 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:border-rojal-gold hover:text-rojal-gold"
-          >
-            Read More <ArrowRight className="h-4 w-4" />
-          </Link>
-        </motion.div>
-      </div>
-    </motion.article>
-  );
-}
-
 function PortfolioSection() {
   return (
-    <Reveal id="portfolio" className="px-5 py-20 lg:px-8">
+    <Reveal id="portfolio" className="px-5 py-14 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -207,7 +156,7 @@ function PortfolioSection() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {portfolioItems.map((item) => (
             <motion.article
               key={item.title}
@@ -237,7 +186,7 @@ function PortfolioSection() {
 
 function EcosystemBento() {
   return (
-    <Reveal className="border-y border-rojal-border bg-rojal-card/35 px-5 py-20 lg:px-8">
+    <Reveal className="border-y border-rojal-border bg-rojal-card/35 px-5 py-14 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.28em] text-rojal-gold">Bento Directory Map</span>
@@ -249,7 +198,7 @@ function EcosystemBento() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {ecosystemCards.map((card) => {
             const Icon = card.icon;
 
@@ -297,12 +246,12 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <Reveal className="px-5 py-20 lg:px-8">
+      <Reveal className="px-5 py-14 md:py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">What I Offer</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
-              <VisualServiceCard key={service.href} service={service} />
+              <PremiumServiceCard key={service.href} service={service} compact />
             ))}
           </div>
         </div>
@@ -312,7 +261,7 @@ export default function Home() {
 
       <PortfolioSection />
 
-      <Reveal id="testimonials" className="border-y border-rojal-border bg-rojal-card/45 px-5 py-20 lg:px-8">
+      <Reveal id="testimonials" className="border-y border-rojal-border bg-rojal-card/45 px-5 py-14 md:py-16 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <span className="block text-center text-xs font-semibold uppercase tracking-[0.28em] text-rojal-gold">Testimonials</span>
           <h2 className="mt-4 text-center font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -321,7 +270,7 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-6 text-rojal-muted">
             Read client feedback or leave a review on the dedicated testimonials page.
           </p>
-          <div className="mt-10 overflow-hidden rounded-lg border border-rojal-border bg-rojal-background p-6 sm:p-8">
+          <div className="mt-8 overflow-hidden rounded-lg border border-rojal-border bg-rojal-background p-6 sm:p-8">
             <motion.div
               key={currentTestimonial.name}
               initial={{ opacity: 0, x: 36 }}
@@ -369,7 +318,7 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal className="px-5 py-20 lg:px-8">
+      <Reveal className="px-5 py-14 md:py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">Latest Insights</h2>
@@ -377,7 +326,7 @@ export default function Home() {
               View All Posts
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {blogs.map((blog) => (
               <BlogCard key={blog.title} {...blog} />
             ))}
@@ -385,7 +334,7 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal className="px-5 pb-20 lg:px-8">
+      <Reveal className="px-5 pb-14 md:pb-16 lg:px-8">
         <div className="mx-auto max-w-7xl rounded-lg border border-rojal-gold/50 bg-rojal-card p-8 text-center shadow-gold sm:p-12">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">Ready to Grow Your Business?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-rojal-muted">
