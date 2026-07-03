@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">SEO Foundations Cover</title>
+  <desc id="desc">Semantic SEO cluster map cover placeholder.</desc>
+  <rect width="1600" height="900" fill="#060708"/>
+  <radialGradient id="g" cx="50%" cy="45%" r="70%"><stop stop-color="#f5a623" stop-opacity=".18"/><stop offset="1" stop-color="#060708"/></radialGradient>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <g stroke="#f5a623" stroke-width="4" stroke-opacity=".5">
+    <path d="M800 450 L520 300 L420 590 M800 450 L1040 270 L1205 610 M800 450 L700 690"/>
+  </g>
+  <g fill="#11151a" stroke="#f5a623" stroke-opacity=".65" stroke-width="4">
+    <circle cx="800" cy="450" r="82"/>
+    <circle cx="520" cy="300" r="58"/>
+    <circle cx="420" cy="590" r="54"/>
+    <circle cx="1040" cy="270" r="58"/>
+    <circle cx="1205" cy="610" r="54"/>
+    <circle cx="700" cy="690" r="52"/>
+  </g>
+  <text x="110" y="120" fill="#f5a623" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">SEMANTIC SEO FOUNDATIONS</text>
+</svg>

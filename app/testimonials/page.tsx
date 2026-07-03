@@ -2,9 +2,17 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, MessageSquarePlus, Quote, Send, Star } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
-const reviews = [
+type Review = {
+  name: string;
+  role: string;
+  company: string;
+  initials: string;
+  quote: string;
+};
+
+const defaultReviews: Review[] = [
   {
     name: "Saurav Karki",
     role: "SEO Strategist",
@@ -41,12 +49,55 @@ const reviews = [
 
 type ReviewState = "idle" | "success";
 
+function getInitials(name: string) {
+  return (
+    name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "CR"
+  );
+}
+
 export default function TestimonialsPage() {
   const [reviewState, setReviewState] = useState<ReviewState>("idle");
+  const [reviews, setReviews] = useState<Review[]>(defaultReviews);
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("rojal-client-reviews");
+    if (!stored) return;
+
+    try {
+      const savedReviews = JSON.parse(stored) as Review[];
+      setReviews([...savedReviews, ...defaultReviews]);
+    } catch {
+      window.localStorage.removeItem("rojal-client-reviews");
+    }
+  }, []);
 
   function handleReviewSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const role = String(formData.get("role") || "").trim();
+    const quote = String(formData.get("review") || "").trim();
+    const newReview: Review = {
+      name,
+      role: role || "Client",
+      company: "Submitted Review",
+      initials: getInitials(name),
+      quote
+    };
+
+    setReviews((current) => {
+      const previousSaved = current.filter((review) => review.company === "Submitted Review");
+      window.localStorage.setItem("rojal-client-reviews", JSON.stringify([newReview, ...previousSaved]));
+      return [newReview, ...current];
+    });
+
+    form.reset();
     setReviewState("success");
   }
 
@@ -106,7 +157,7 @@ export default function TestimonialsPage() {
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {reviews.map((review) => (
             <motion.article
-              key={review.name}
+              key={`${review.name}-${review.quote}`}
               whileHover={{ y: -6, boxShadow: "0 0 28px rgba(245, 166, 35, 0.1)" }}
               className="rounded-2xl border border-rojal-border bg-rojal-card p-6"
             >
@@ -126,7 +177,7 @@ export default function TestimonialsPage() {
                 <div>
                   <p className="font-heading text-sm font-semibold text-white">{review.name}</p>
                   <p className="text-xs text-rojal-muted">
-                    {review.role} • <span className="text-rojal-gold">{review.company}</span>
+                    {review.role} / <span className="text-rojal-gold">{review.company}</span>
                   </p>
                 </div>
               </div>

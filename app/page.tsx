@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Bot, BriefcaseBusiness, Code2, Compass, MailCheck, Megaphone, MessageSquareQuote, Search, Star } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -9,6 +8,7 @@ import BlogCard from "@/components/BlogCard";
 import BookConsultationButton from "@/components/BookConsultationButton";
 import HeroSection from "@/components/HeroSection";
 import PremiumServiceCard from "@/components/PremiumServiceCard";
+import { blogArticles } from "@/lib/blog-data";
 
 const services = [
   {
@@ -55,33 +55,6 @@ const testimonials = [
   { name: "Growth Lead", role: "Startup Team", initials: "GL" }
 ];
 
-const blogs = [
-  { category: "AI Marketing", title: "How AI Can Make Small Business Marketing Smarter" },
-  { category: "SEO", title: "SEO Basics Every Growing Brand Should Understand" },
-  { category: "Web Design", title: "Designing Websites That Convert Visitors Into Leads" }
-];
-
-const portfolioItems = [
-  {
-    title: "AI Growth Audit System",
-    category: "AI Marketing",
-    description: "A practical audit flow for identifying quick wins across SEO, content, automation, and conversion.",
-    image: "/images/services/ai-marketing.png"
-  },
-  {
-    title: "Organic Search Roadmap",
-    category: "SEO Strategy",
-    description: "Keyword mapping, technical priorities, and content direction designed for compounding visibility.",
-    image: "/images/services/seo.jpg"
-  },
-  {
-    title: "Premium Web Presence",
-    category: "Web Design",
-    description: "Dark themed brand pages with strong layout hierarchy, responsive UI, and conversion-focused sections.",
-    image: "/images/services/web-design.png"
-  }
-];
-
 const ecosystemCards = [
   {
     title: "The Integration Specialist",
@@ -108,7 +81,7 @@ const ecosystemCards = [
     eyebrow: "Project Archive",
     description:
       "Explore strategy, design, and optimization work built to turn digital attention into qualified leads.",
-    href: "/services",
+    href: "/portfolio",
     cta: "Explore Cases",
     icon: BriefcaseBusiness,
     className: ""
@@ -140,53 +113,9 @@ function Reveal({ children, className = "", id }: { children: React.ReactNode; c
   );
 }
 
-function PortfolioSection() {
-  return (
-    <Reveal id="portfolio" className="px-5 py-14 md:py-16 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.28em] text-rojal-gold">Selected Work</span>
-            <h2 className="mt-4 font-heading text-3xl font-bold text-white sm:text-5xl">
-              Portfolio <span className="text-rojal-gold">Highlights</span>
-            </h2>
-          </div>
-          <Link href="/contact" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-rojal-gold">
-            Start a project <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          {portfolioItems.map((item) => (
-            <motion.article
-              key={item.title}
-              whileHover={{ y: -8, boxShadow: "0 0 34px rgba(245, 166, 35, 0.15)" }}
-              className="group relative min-h-[360px] overflow-hidden rounded-2xl border border-rojal-border bg-rojal-card"
-            >
-              <Image
-                src={item.image}
-                alt={`${item.title} preview`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent" />
-              <div className="relative z-10 flex min-h-[360px] flex-col justify-end p-6">
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-rojal-gold">{item.category}</span>
-                <h3 className="mt-3 font-heading text-2xl font-semibold text-white">{item.title}</h3>
-                <p className="mt-4 text-sm leading-6 text-rojal-muted">{item.description}</p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 function EcosystemBento() {
   return (
-    <Reveal className="border-y border-rojal-border bg-rojal-card/35 px-5 py-14 md:py-16 lg:px-8">
+    <Reveal className="border-y border-rojal-border bg-rojal-card/35 px-5 py-12 md:py-14 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.28em] text-rojal-gold">Bento Directory Map</span>
@@ -246,7 +175,7 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <Reveal className="px-5 py-14 md:py-16 lg:px-8">
+      <Reveal className="px-5 py-12 md:py-14 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">What I Offer</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -259,9 +188,7 @@ export default function Home() {
 
       <EcosystemBento />
 
-      <PortfolioSection />
-
-      <Reveal id="testimonials" className="border-y border-rojal-border bg-rojal-card/45 px-5 py-14 md:py-16 lg:px-8">
+      <Reveal id="testimonials" className="border-y border-rojal-border bg-rojal-card/45 px-5 py-12 md:py-14 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <span className="block text-center text-xs font-semibold uppercase tracking-[0.28em] text-rojal-gold">Testimonials</span>
           <h2 className="mt-4 text-center font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -318,7 +245,7 @@ export default function Home() {
         </div>
       </Reveal>
 
-      <Reveal className="px-5 py-14 md:py-16 lg:px-8">
+      <Reveal className="px-5 py-12 md:py-14 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">Latest Insights</h2>
@@ -327,14 +254,21 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {blogs.map((blog) => (
-              <BlogCard key={blog.title} {...blog} />
+            {blogArticles.slice(4, 7).map((blog) => (
+              <BlogCard
+                key={blog.id}
+                category={blog.category}
+                title={blog.title}
+                date={blog.date}
+                image={blog.image}
+                imageAlt={blog.imageAlt}
+              />
             ))}
           </div>
         </div>
       </Reveal>
 
-      <Reveal className="px-5 pb-14 md:pb-16 lg:px-8">
+      <Reveal className="px-5 pb-12 md:pb-14 lg:px-8">
         <div className="mx-auto max-w-7xl rounded-lg border border-rojal-gold/50 bg-rojal-card p-8 text-center shadow-gold sm:p-12">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">Ready to Grow Your Business?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-rojal-muted">

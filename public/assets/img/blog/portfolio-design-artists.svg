@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Portfolio Design for Artists Cover Placeholder</title>
+  <desc id="desc">Dark creative workstation cover placeholder for visual artists.</desc>
+  <rect width="1600" height="900" fill="#080604"/>
+  <radialGradient id="warm" cx="78%" cy="28%" r="60%"><stop stop-color="#f5a623" stop-opacity=".28"/><stop offset="1" stop-color="#080604"/></radialGradient>
+  <rect width="1600" height="900" fill="url(#warm)"/>
+  <rect x="250" y="175" width="850" height="455" rx="26" fill="#090a0d" stroke="#2b2013" stroke-width="8"/>
+  <rect x="300" y="225" width="750" height="335" rx="14" fill="#111"/>
+  <path d="M300 520 L470 370 L610 455 L740 310 L1050 520Z" fill="#182b34"/>
+  <path d="M470 370 L610 455 L740 310" fill="none" stroke="#f5a623" stroke-width="8"/>
+  <rect x="955" y="620" width="390" height="115" rx="24" fill="#110d0a" stroke="#f5a623" stroke-opacity=".55"/>
+  <path d="M1015 695 C1090 635 1190 745 1280 670" fill="none" stroke="#f5a623" stroke-width="5"/>
+  <text x="110" y="130" fill="#f5a623" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">PORTFOLIO DESIGN</text>
+</svg>

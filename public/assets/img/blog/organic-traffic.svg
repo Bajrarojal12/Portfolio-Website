@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Organic Traffic Cover</title>
+  <desc id="desc">Organic growth analytics cover placeholder.</desc>
+  <rect width="1600" height="900" fill="#050607"/>
+  <path d="M130 710 C360 640 470 520 650 530 C860 542 940 340 1130 320 C1290 302 1370 230 1480 185" fill="none" stroke="#f5a623" stroke-width="12" stroke-linecap="round"/>
+  <path d="M130 750 H1470 M190 690 V210" stroke="#ffffff" stroke-opacity=".12" stroke-width="5"/>
+  <g fill="#101318" stroke="#f5a623" stroke-opacity=".45">
+    <rect x="260" y="520" width="120" height="170" rx="18"/>
+    <rect x="470" y="450" width="120" height="240" rx="18"/>
+    <rect x="680" y="360" width="120" height="330" rx="18"/>
+    <rect x="890" y="300" width="120" height="390" rx="18"/>
+    <rect x="1100" y="230" width="120" height="460" rx="18"/>
+  </g>
+  <text x="110" y="120" fill="#f5a623" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">SCALABLE ORGANIC TRAFFIC</text>
+</svg>

@@ -9,11 +9,11 @@ const config: Config = {
     extend: {
       colors: {
         rojal: {
-          background: "#0A0A0A",
-          gold: "#F5A623",
-          card: "#111111",
-          border: "#222222",
-          muted: "#A0A0A0"
+          background: "var(--color-background)",
+          gold: "var(--color-gold)",
+          card: "var(--color-card)",
+          border: "var(--color-border)",
+          muted: "var(--color-muted)"
         }
       },
       boxShadow: {

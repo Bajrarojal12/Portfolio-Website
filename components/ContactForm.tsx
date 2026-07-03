@@ -16,6 +16,22 @@ const serviceOptions = [
   { value: "web-design", label: "Web Design" }
 ];
 
+const budgetOptions = [
+  "Under $500",
+  "$500 - $1,000",
+  "$1,000 - $2,500",
+  "$2,500 - $5,000",
+  "$5,000+"
+];
+
+const timelineOptions = [
+  "ASAP",
+  "Within 2 weeks",
+  "Within 1 month",
+  "1 - 3 months",
+  "Flexible"
+];
+
 export default function ContactForm() {
   const searchParams = useSearchParams();
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -131,6 +147,44 @@ export default function ContactForm() {
           ))}
         </select>
       </label>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <label className="block text-sm font-medium text-white">
+          Budget Range
+          <select
+            required
+            className="mt-2 min-h-11 w-full rounded-md border border-rojal-border bg-rojal-background px-4 py-3 text-white outline-none transition focus:border-rojal-gold"
+            name="budget_range"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Select a budget range
+            </option>
+            {budgetOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm font-medium text-white">
+          Timeline
+          <select
+            required
+            className="mt-2 min-h-11 w-full rounded-md border border-rojal-border bg-rojal-background px-4 py-3 text-white outline-none transition focus:border-rojal-gold"
+            name="timeline"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Select a timeline
+            </option>
+            {timelineOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <label className="mt-5 block text-sm font-medium text-white">
         Subject
         <input

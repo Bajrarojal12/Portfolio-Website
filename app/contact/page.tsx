@@ -9,7 +9,7 @@ import ContactForm from "@/components/ContactForm";
 
 export default function ContactPage() {
   return (
-    <section className="px-5 py-20 lg:px-8">
+    <section className="px-5 py-12 md:py-14 lg:px-8">
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}

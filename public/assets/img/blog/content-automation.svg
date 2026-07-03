@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Content Automation Cover</title>
+  <desc id="desc">Automated content funnel cover placeholder.</desc>
+  <rect width="1600" height="900" fill="#070707"/>
+  <circle cx="330" cy="260" r="240" fill="#f5a623" opacity=".12"/>
+  <circle cx="1230" cy="610" r="340" fill="#2cb7ff" opacity=".1"/>
+  <g fill="#101318" stroke="#f5a623" stroke-opacity=".45">
+    <rect x="230" y="220" width="290" height="160" rx="24"/>
+    <rect x="655" y="180" width="290" height="160" rx="24"/>
+    <rect x="1080" y="220" width="290" height="160" rx="24"/>
+    <rect x="655" y="545" width="290" height="160" rx="24"/>
+  </g>
+  <path d="M520 300 H655 M945 260 H1080 M800 340 V545" stroke="#f5a623" stroke-width="6" stroke-opacity=".6"/>
+  <text x="110" y="120" fill="#f5a623" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">CONTENT AUTOMATION</text>
+</svg>

@@ -4,6 +4,24 @@
 
 :root {
   color-scheme: dark;
+  --color-background: #0a0a0a;
+  --color-card: #111111;
+  --color-border: #222222;
+  --color-muted: #a0a0a0;
+  --color-gold: #f5a623;
+  --color-text: #ffffff;
+  --color-soft: rgba(255, 255, 255, 0.08);
+}
+
+html.light {
+  color-scheme: light;
+  --color-background: #f7f4ef;
+  --color-card: rgba(255, 255, 255, 0.78);
+  --color-border: rgba(15, 23, 42, 0.14);
+  --color-muted: #5f6673;
+  --color-gold: #d98a05;
+  --color-text: #111827;
+  --color-soft: rgba(15, 23, 42, 0.07);
 }
 
 * {
@@ -16,8 +34,40 @@ html {
 
 body {
   margin: 0;
-  background: #0a0a0a;
-  color: #ffffff;
+  background: var(--color-background);
+  color: var(--color-text);
+  transition:
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+html.light .text-white {
+  color: var(--color-text);
+}
+
+html.light .text-white\/85 {
+  color: rgba(17, 24, 39, 0.85);
+}
+
+html.light .text-white\/82 {
+  color: rgba(17, 24, 39, 0.82);
+}
+
+html.light .bg-rojal-background {
+  background-color: var(--color-background);
+}
+
+html.light .bg-rojal-card {
+  background-color: var(--color-card);
+}
+
+html.light .border-rojal-border {
+  border-color: var(--color-border);
+}
+
+html.light .shadow-black\/20,
+html.light .shadow-black\/30 {
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 0.12);
 }
 
 ::selection {
@@ -62,6 +112,7 @@ body {
   --mouse-x: 50%;
   --mouse-y: 50%;
   border: 1px solid rgba(34, 34, 34, 1);
+  touch-action: pan-y;
 }
 
 .spotlight-card::before {
@@ -85,19 +136,26 @@ body {
   mask-composite: exclude;
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
 .service-reveal {
-  transform: translateY(18px);
+  transform: translateY(0);
   transition:
+    max-height 520ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.spotlight-card:hover .service-reveal {
-  transform: translateY(-8px);
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-reveal {
+    transform: translateY(18px);
+  }
+
+  .spotlight-card:hover .service-reveal {
+    transform: translateY(-8px);
+  }
 }
 
 .floating-icon {

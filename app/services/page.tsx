@@ -50,7 +50,7 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <section className="px-5 py-14 md:py-16 lg:px-8">
+    <section className="px-5 py-12 md:py-14 lg:px-8">
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex w-fit items-center gap-2 rounded-md bg-rojal-gold px-5 py-3 text-sm font-semibold text-black transition hover:shadow-gold"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-md bg-rojal-gold px-5 py-3 text-sm font-semibold text-black transition md:hover:shadow-gold active:scale-[0.98]"
           >
             Book Consultation <ArrowRight className="h-4 w-4" />
           </Link>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Organic Search Roadmap Portfolio Placeholder</title>
+  <desc id="desc">Futuristic dark pathway with SEO roadmap markers.</desc>
+  <rect width="1600" height="900" fill="#050507"/>
+  <radialGradient id="nebula" cx="78%" cy="32%" r="64%"><stop stop-color="#f5a623" stop-opacity=".22"/><stop offset="1" stop-color="#050507"/></radialGradient>
+  <rect width="1600" height="900" fill="url(#nebula)"/>
+  <path d="M120 780 C420 660 520 515 745 470 C970 425 1050 270 1480 170" fill="none" stroke="#f5a623" stroke-width="34" stroke-opacity=".32" stroke-linecap="round"/>
+  <path d="M120 780 C420 660 520 515 745 470 C970 425 1050 270 1480 170" fill="none" stroke="#2cb7ff" stroke-width="4" stroke-opacity=".85" stroke-linecap="round"/>
+  <g fill="#101318" stroke="#f5a623" stroke-opacity=".55">
+    <rect x="300" y="600" width="210" height="70" rx="18"/>
+    <rect x="705" y="405" width="230" height="70" rx="18"/>
+    <rect x="1110" y="250" width="250" height="70" rx="18"/>
+  </g>
+  <text x="110" y="120" fill="#f5a623" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">ORGANIC SEARCH ROADMAP</text>
+</svg>

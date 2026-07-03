@@ -29,7 +29,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${poppins.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var theme = localStorage.getItem('rojal-theme');
+                if (theme === 'light') document.documentElement.classList.add('light');
+              } catch (_) {}
+            `
+          }}
+        />
+      </head>
       <body className="font-body bg-rojal-background text-white antialiased">
         <Navbar />
         <main>{children}</main>
